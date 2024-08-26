@@ -5,14 +5,15 @@ import { BACKEND_URL } from '../config';
 import LoadingBlogs from '../components/LoadingBlogs';
 import DropdownWithSearch from '../components/Dropdown';
 import { Link, useNavigate } from 'react-router-dom';
-import UserProfile from '../components/UserProfile';
+import UserProfile from'../components/UserProfile'
+import ProfilePage from './ProfilePage';
 const HomePage = () => {
 
     const [blogs, setBlogs] = useState([]);
     const [loading, setLoading] = useState(true);
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
-    const [userInfo,setUserInfo]=useState([]);
+    const [userId,setUserId]=useState(0);
     const [error, setError] = useState(null);
     const navigate = useNavigate();
     const skipPages = (page - 1) * 10;
@@ -26,12 +27,13 @@ const HomePage = () => {
     }
 
     useEffect(()=>{
-        axios.get(`${BACKEND_URL}/api/user/profile`,{
+        axios.get(`${BACKEND_URL}/api/user/getid`,{
             headers: {
                 Authorization: `${localStorage.getItem("token")}`,
             }
         }).then(response => {
-            setUserInfo(response.data)
+            console.log(response.data.userId)
+            setUserId(response.data.userId)
         })
        
     },[])
@@ -135,7 +137,7 @@ const HomePage = () => {
                     {/* <div onClick={viewProfile} className='border border-white rounded-full w-10 h-10 flex justify-center items-center'></div>
                    <div className='font-bold text-white px-3'>{userInfo.response?.name}</div> */}
                    {/* </Link> */}
-                   <UserProfile userInfo={userInfo}/>
+                   <UserProfile userId={userId}/>
                 </div>
                 
 
@@ -152,6 +154,7 @@ const HomePage = () => {
                     genre={blog.genre}
                     views={blog.views}
                     votes={blog.votes}
+                    authorId = {blog.authorId}
                 />)}</div>}
                 {
                     !loading && blogs.length == 0 && <div className='flex justify-center items-center w-screen h-96'>No Blog Found</div>

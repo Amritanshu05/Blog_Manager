@@ -63,7 +63,7 @@ Blog_Manager is a feature-rich blog management platform that allows users to cre
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/Amritanshu05/boldnarratives.git
+   git clone https://github.com/Amritanshu05/Blog_Manager.git
    cd boldnarratives
 
 2. **Navigate to Frontend and install dependencies:**

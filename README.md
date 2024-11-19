@@ -87,3 +87,4 @@ Blog_Manager is a feature-rich blog management platform that allows users to cre
 ## Contributors
   - [Amritanshu](https://github.com/Amritanshu05)
   - [ ]( )
+  - [Khushal Midha](https://github.com/khushalmidha)
